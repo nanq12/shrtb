@@ -4,21 +4,7 @@ require_once 'includes/auth.php';
 require_once 'includes/db.php';
 
 // Cek cookie "remember_me"
-if (!isLoggedIn() && isset($_COOKIE['remember_me'])) {
-    $cookie_value = base64_decode($_COOKIE['remember_me']);
-    list($username, $hashed_password) = explode(':', $cookie_value);
-
-    // Lakukan login otomatis
-    $stmt = $conn->prepare("SELECT id, role FROM users WHERE username = ? AND password = ?");
-    $stmt->bind_param("ss", $username, $hashed_password);
-    $stmt->execute();
-    $stmt->store_result();
-    $stmt->bind_result($id, $role);
-    if ($stmt->fetch()) {
-        $_SESSION['user_id'] = $id;
-        $_SESSION['role'] = $role;
-    }
-}
+loginWithCookie();
 
 $slug = $_GET['slug'] ?? '';
 
